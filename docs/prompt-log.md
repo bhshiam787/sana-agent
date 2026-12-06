@@ -302,3 +302,7 @@ Every prompt given to Claude in this project, newest last. Secrets are redacted 
 ## 2026-12-06 17:23 +06 — bhshiam@B’s MacBook Air
 
 > how many agents are running ?
+
+## 2026-12-06 17:25 +06 — bhshiam@B’s MacBook Air
+
+> which mode it is running ?
