@@ -283,3 +283,9 @@ Every prompt given to Claude in this project, newest last. Secrets are redacted 
 
 > yes, basically its an educational things and project , professional things maybe oeverlloked by professior sometimes...
 > so when you writing email make sure and understand the requierments
+
+## 2026-12-06 17:18 +06 — bhshiam@B’s MacBook Air
+
+> CV_Tamanna_Zubairi_Sana1.pdf
+> 
+> in downloads, I have another CV..is it same with the last one ?

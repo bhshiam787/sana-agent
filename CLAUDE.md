@@ -240,7 +240,7 @@ confirmation; targets.json topics refocused to match (BCI dropped, A/B kept as c
 - [ ] Tamanna to confirm/edit the draft research statement in profile/profile.md
 - [x] Academic CV received 2026-12-06 (`profile/CV_Tamanna_Zubairi_Sana.pdf`); profile.md updated; agent attaches it
   - Skills updated from it: writer (150+ experiments, "at Echologyx since 2022" with no dated title, correct gmail in signature), reviewer rule 14 (numbers/dates/titles must match profile), `codeChecks` blocks "gmaii.com", new research query "multilingual NLP spam and phishing detection".
-- [ ] Tamanna to fix in the academic CV before the live run: email typo `gmaii.com`, IEEE Access still says "Submitted", chapter has no venue/year (see profile.md "Known errors")
+- [ ] Tamanna to fix in the academic CV before the live run (email typo already fixed in the current file, 2026-12-06): IEEE Access still says "Submitted", chapter has no venue/year (see profile.md "Known errors")
 - [x] Agent built: 10 agents/stages, playbooks, parallelism, deep research dossier, learner (2026-10-28)
 - [x] Dashboard shows dossier on professor page; site is dark
 - [x] Pipeline parallelism, Track A/B finders, wealthy universities, strategist + autonomous learner (2026-10-28)
@@ -274,5 +274,5 @@ stipend) · recommenders. After dry run: her edits to drafts → writer rules. A
 
 ## Open issues to raise with the user
 - (Resolved 2026-10-28) The IEEE Access FL review IS published (2025, first author, DOI 10.1109/ACCESS.2025.3605165). Her CV wording "Submitted to IEEE Access" under "Published" is outdated; suggest updating the CV to the DOI.
-- (2026-12-06) The academic CV misspells her email as `tamannazubairisana@gmaii.com`, still lists the IEEE Access review as "Submitted", and has a photo. Ask her to fix the first two before `pnpm night`.
+- (2026-12-06) The academic CV still lists the IEEE Access review as "Submitted" (should be published, with DOI) and has a photo. The `gmaii.com` email typo is fixed in the current file.
 - The Neon password was pasted in chat; consider rotating it in Neon console at some point and updating `web/.env`.

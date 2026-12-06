@@ -168,8 +168,8 @@ intelligent computing." This matches the focused direction above (secure and tru
 NLP/multilingual text (SMS spam work) is a fair secondary angle.
 
 ## Known errors in the academic CV (tell Tamanna; do not copy into emails)
-- Email is misspelled **tamannazubairisana@gmaii.com** (should be gmail.com). A professor who copies
-  it from the CV will bounce. Fix before the live run.
+- (Fixed 2026-12-06) The first version misspelled the email as "gmaii.com"; the current file has the
+  correct tamannazubairisana@gmail.com.
 - The IEEE Access review is listed under Published but still says "Submitted to IEEE Access"; it is
   published (2025, DOI 10.1109/ACCESS.2025.3605165).
 - The book chapter has no venue or year (River Publishers / CRC Press, 2025).
