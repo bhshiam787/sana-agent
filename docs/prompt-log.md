@@ -346,3 +346,7 @@ Every prompt given to Claude in this project, newest last. Secrets are redacted 
 ## 2026-12-06 17:58 +06 — bhshiam@B’s MacBook Air
 
 > please go to lower mode, lots of usage burn
+
+## 2026-12-06 18:02 +06 — bhshiam@B’s MacBook Air
+
+> are you preparing email as well right ?
