@@ -265,3 +265,10 @@ Every prompt given to Claude in this project, newest last. Secrets are redacted 
 ## 2026-12-06 17:09 +06 — bhshiam@B’s MacBook Air
 
 > rename it to sana agent
+
+## 2026-12-06 17:11 +06 — bhshiam@B’s MacBook Air
+
+> CV_Tamanna_Zubairi_Sana.pdf
+> 
+> in downloads this is my educational CV, move it to here...
+> read it carefully and update wherever needed in this project

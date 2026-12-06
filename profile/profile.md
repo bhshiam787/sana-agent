@@ -1,13 +1,17 @@
 # Applicant profile
 
-Source of truth for the agent. Extracted from `Tamanna_Zubairi_Sana_CV.pdf` on 2026-10-28.
+Source of truth for the agent. Extracted from the industry CV on 2026-10-28 and updated from her
+**academic CV** `CV_Tamanna_Zubairi_Sana.pdf` on 2026-12-06 (the CV now attached to emails; the old
+one is kept as `Tamanna_Zubairi_Sana_CV_industry_2026-10.pdf`). Where they differ, the academic CV wins.
 Every claim in an outreach email must be traceable to this file.
 
 ## Identity
 - Name: Tamanna Zubairi Sana
 - Email (sender): tamannazubairisana@gmail.com
 - LinkedIn: https://www.linkedin.com/in/tamanna-zubairi-sana-4659b8219
+- Phone: +8801830065078
 - Based in: Chattogram, Bangladesh
+- Languages: English, Bengali, Urdu, Hindi
 
 ## Target
 - Level: **two separate tracks** (user 2026-10-28): (1) PhD via professor outreach, PhD-only emails;
@@ -35,7 +39,7 @@ would like to bring these together, for example by building detectors for phishi
 malicious content that can be trained across organisations without sharing raw data, that stay
 robust when attackers adapt, and that can explain their decisions. I am also interested in the new
 security problems that large language models create, such as AI-generated phishing and attacks on
-LLM-based systems. My industry work running 50+ controlled A/B experiments has given me a habit of
+LLM-based systems. My industry work running 150+ controlled A/B experiments has given me a habit of
 rigorous, data-driven evaluation that I want to bring to this research.
 
 Topic priority: (1) ML for cybersecurity (phishing, spam, fraud, intrusion, malware);
@@ -47,6 +51,11 @@ experimentation.
 - BSc Computer Science & Engineering, East Delta University, 2017–2021, CGPA 3.81/4.00
 - Scholarship Award for Academic Excellence, East Delta University
 - IELTS 7.0 (2025)
+- Training: Python with Data Science & Machine Learning (The Universe-IT); SQA and Cyber Security
+  (IT Training BD)
+- Coursera certificates: Data Analytics: Data, Data, Everywhere (Google); Python Data Structures and
+  Programming for Everybody (University of Michigan); Blockchain Basics (University at Buffalo)
+- Workshops: Arduino, Raspberry Pi & IoT; Fundamentals of Python; Graphics and UI Design
 
 ## Research (state status exactly — never upgrade "under review" or "in preparation")
 Verified 2026-10-28 via Crossref/OpenAlex and her Google Scholar profile (34 citations, h-index 2,
@@ -120,12 +129,27 @@ Cyber-Physical Systems). Google Scholar: https://scholar.google.com/citations?us
 Anindya Nag, Ayontika Das (both papers 1 and 3).
 
 ## Industry experience
-- Echologyx Ltd, 2022–present
-  - E-Commerce Manager (2025–present): CRO, 50+ A/B and multivariate experiments, behavioral analytics (GA, Clarity, Hotjar), Shopify
-  - SQA Engineer L2 (2022–2024): functional, regression, accessibility, automation and API testing (Selenium, Cypress, Postman, JMeter)
+- **Echologyx Ltd**, Chattogram, 2022–present. The academic CV lists one title, **E-commerce Manager
+  (2022–present)**, covering CRO/experimentation and software QA. (The older industry CV split it as
+  SQA Engineer L2 2022–2024, then E-Commerce Manager 2025–present.) In emails say "at Echologyx since
+  2022" and describe the work; do not attach dates to a specific title.
+  - CRO: designs and validates A/B and multivariate experiments, defines acceptance criteria and QA
+    scenarios, behavioral analytics (Google Analytics, Microsoft Clarity, Hotjar), Shopify.
+  - QA: functional, regression, cross-browser, performance and accessibility testing; automation and
+    API testing (Selenium, Cypress, Postman, JMeter).
+  - **150+ A/B and multivariate experiments** designed and validated (academic CV; the older CV said 50+).
+- **HB-Jamil Group of Industries**, Chattogram: **IT Executive, 2021–2022**. IT support, user accounts and
+  access permissions, supported cybersecurity, data backup and system recovery.
+
+## Leadership & activities
+- President and Coordinator, East Delta University Literary Club; Executive Member, EDU Computer Club.
+- Youth Leadership Summit (BYLC, Dhaka); Youth for Future (Global Law Thinker Society).
 
 ## Skills
-Python, C, MySQL; EDA, statistical analysis, hypothesis testing; experimentation platforms (Kameleoon, AB Tasty, Convert); test automation.
+Python, C, MySQL; EDA, statistical analysis, data preprocessing, correlation analysis, hypothesis-driven
+analysis, model evaluation; experimentation platforms (Kameleoon, AB Tasty, Convert, ABlyft); analytics
+(GA, Clarity, Hotjar, Crazy Egg); testing (Selenium, Cypress, JUnit, TestNG, Postman, Newman, JMeter);
+GitHub, Jira.
 
 ## Candidate research areas (ranked by evidence; she lists ML, DL, AI, IoT, Cyber-Physical Systems on Scholar)
 1. Machine learning for cybersecurity (phishing, spam detection)
@@ -133,3 +157,20 @@ Python, C, MySQL; EDA, statistical analysis, hypothesis testing; experimentation
 3. Applied deep learning / computer vision
 4. Human-computer interaction, online experimentation, user behavior analytics
 5. Brain signal decoding / activity recognition (BCI)
+
+## Research interests as listed on her academic CV (2026-12-06)
+AI and ML; deep learning and neural network architectures; cybersecurity and intelligent threat
+detection; phishing and spam detection with ML; AI-driven activity recognition and brain signal
+analysis; federated learning and privacy-preserving AI; data mining and predictive analytics; NLP and
+multilingual text analysis; human-centered AI and behavioral analytics; pattern recognition.
+Her CV summary: "Seeking PhD opportunities focused on AI, cybersecurity, data-driven systems, and
+intelligent computing." This matches the focused direction above (secure and trustworthy ML);
+NLP/multilingual text (SMS spam work) is a fair secondary angle.
+
+## Known errors in the academic CV (tell Tamanna; do not copy into emails)
+- Email is misspelled **tamannazubairisana@gmaii.com** (should be gmail.com). A professor who copies
+  it from the CV will bounce. Fix before the live run.
+- The IEEE Access review is listed under Published but still says "Submitted to IEEE Access"; it is
+  published (2025, DOI 10.1109/ACCESS.2025.3605165).
+- The book chapter has no venue or year (River Publishers / CRC Press, 2025).
+- It has a photo; US/Canadian academic CVs usually leave it out.

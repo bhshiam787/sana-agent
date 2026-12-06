@@ -58,7 +58,8 @@ Sana Agent/
 ├── CLAUDE.md              ← this file
 ├── profile/
 │   ├── profile.md         ← applicant facts extracted from CV (agent's source of truth)
-│   ├── Tamanna_Zubairi_Sana_CV.pdf
+│   ├── CV_Tamanna_Zubairi_Sana.pdf   ← academic CV (2026-12-06), attached to every email (cfg.cvPath)
+│   ├── Tamanna_Zubairi_Sana_CV_industry_2026-10.pdf ← old industry CV, kept for reference
 │   └── papers/            ← her research papers (user will add)
 ├── web/                   ← Next.js 16 dashboard (local)
 │   ├── src/db/schema.ts   ← Drizzle schema, shared with the agent
@@ -221,7 +222,7 @@ BSc CSE, East Delta University (CGPA 3.81/4.00), IELTS 7.0. Published: federated
 systematic review (IEEE Access 2025, first author, ~20 citations), Sorokh-Poth vehicle dataset +
 ResNet-50 (IJRP 2023, first author), brain-signal/HAR book chapter (River/CRC 2025, 4th author).
 Under review: CNN-LSTM phishing detection (PLOS ONE). Scholar: user=hF4wEE4AAAAJ. Industry: E-commerce/CRO
-manager (50+ A/B tests), SQA engineer. **Direction (2026-10-28): secure & trustworthy ML** (ML for cybersecurity + privacy-preserving/FL +
+manager at Echologyx since 2022 (150+ A/B tests, software QA), IT Executive at HB-Jamil 2021–22 (from the academic CV, 2026-12-06). **Direction (2026-10-28): secure & trustworthy ML** (ML for cybersecurity + privacy-preserving/FL +
 adversarial robustness + LLM security). Draft research statement in profile.md awaits Tamanna's
 confirmation; targets.json topics refocused to match (BCI dropped, A/B kept as causal inference).
 
@@ -235,7 +236,8 @@ confirmation; targets.json topics refocused to match (BCI dropped, A/B kept as c
 - [x] Private GitHub remote added (bhshiam787/sana-agent); memory syncs between machines
 - [x] Field: AI/ML + cybersecurity + data science (user) → focused as secure & trustworthy ML
 - [ ] Tamanna to confirm/edit the draft research statement in profile/profile.md
-- [ ] Add her papers to `profile/papers/`; recommend an academic-style CV variant (current CV is industry-style)
+- [x] Academic CV received 2026-12-06 (`profile/CV_Tamanna_Zubairi_Sana.pdf`); profile.md updated; agent attaches it
+- [ ] Tamanna to fix in the academic CV before the live run: email typo `gmaii.com`, IEEE Access still says "Submitted", chapter has no venue/year (see profile.md "Known errors")
 - [x] Agent built: 10 agents/stages, playbooks, parallelism, deep research dossier, learner (2026-10-28)
 - [x] Dashboard shows dossier on professor page; site is dark
 - [x] Pipeline parallelism, Track A/B finders, wealthy universities, strategist + autonomous learner (2026-10-28)
@@ -265,9 +267,9 @@ Must: Tamanna's confirmation of the draft research statement · paper PDFs (opti
 already verified) · target intake + PhD-only vs funded masters OK · final-year project/thesis (title,
 supervisor) · 2–3 of her own emails (voice). Useful: GitHub/Scholar/ORCID links · GRE/TOEFL, IELTS
 expiry · professors already contacted (dedupe) · exclusions (countries/topics/language/visa/min
-stipend) · recommenders. After dry run: her edits to drafts → writer rules. Offered: academic-style
-CV draft (current CV is industry-first with photo).
+stipend) · recommenders. After dry run: her edits to drafts → writer rules. Academic CV received 2026-12-06.
 
 ## Open issues to raise with the user
 - (Resolved 2026-10-28) The IEEE Access FL review IS published (2025, first author, DOI 10.1109/ACCESS.2025.3605165). Her CV wording "Submitted to IEEE Access" under "Published" is outdated; suggest updating the CV to the DOI.
+- (2026-12-06) The academic CV misspells her email as `tamannazubairisana@gmaii.com`, still lists the IEEE Access review as "Submitted", and has a photo. Ask her to fix the first two before `pnpm night`.
 - The Neon password was pasted in chat; consider rotating it in Neon console at some point and updating `web/.env`.

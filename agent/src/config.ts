@@ -74,7 +74,7 @@ export const cfg = {
   openalexApiKey: process.env.OPENALEX_API_KEY ?? "",
   // Stop starting new work after this many hours (sending continues to the cap).
   runHours: num(process.env.RUN_HOURS, 8),
-  cvPath: path.join(ROOT, "profile/Tamanna_Zubairi_Sana_CV.pdf"),
+  cvPath: path.join(ROOT, "profile/CV_Tamanna_Zubairi_Sana.pdf"),
   profilePath: path.join(ROOT, "profile/profile.md"),
   targetsPath: path.join(AGENT_DIR, "targets.json"),
   skillsDir: path.join(AGENT_DIR, "skills"),

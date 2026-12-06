@@ -17,7 +17,7 @@ export async function sendMail(o: { to: string; subject: string; body: string; i
     subject: o.subject,
     text: o.body,
     ...(o.inReplyTo ? { inReplyTo: o.inReplyTo, references: [o.inReplyTo] } : {}),
-    attachments: o.attachCv ? [{ filename: "Tamanna_Zubairi_Sana_CV.pdf", path: cfg.cvPath }] : [],
+    attachments: o.attachCv ? [{ filename: "CV_Tamanna_Zubairi_Sana.pdf", path: cfg.cvPath }] : [],
   });
   return info.messageId as string;
 }
