@@ -96,7 +96,7 @@ country, fit, recruiting, contacted-date range, sort, paging, CSV export) · Pro
 status/notes) · Positions & deadlines (status editable, ⚠ within 14 days) · Emails sent · Replies
 (filter, mark handled) · Agent runs + run detail log · Learnings (approve/reject) · Useful links ·
 **Research results** (`/research`, tabs: Shortlisted / Kept, not shortlisted / Rejected after research /
-Skipped before research / Duplicates, each with a plain reason). **Added** column (created date + time, `fmtTime` in lib/format.ts) on Positions, Professors and Research results (user 2026-12-06); Positions also has a "Newest added first" sort and a collapsible **Requirements** line (from `positions.notes`). Overview "Researched" = profiler
+Skipped before research / Duplicates, each with a plain reason). **Added** column (created date + time, `fmtTime` in lib/format.ts) on Positions, Professors and Research results (user 2026-12-06); **Default sort = newest added first** (user 2026-12-06) on Positions, Professors and Research results; Positions can switch to "Deadline first", Professors to priority/fit/funding/contacted/name. Positions has and a collapsible **Requirements** line (from `positions.notes`). Overview "Researched" = profiler
 finished (fit scored), same number in the box and pipeline; Skipped shown separately.
 
 ### UI feedback (2026-10-28)
