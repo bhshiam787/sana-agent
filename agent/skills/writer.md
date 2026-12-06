@@ -3,6 +3,29 @@
 Goal: a short, specific, honest email from Tamanna that a busy professor reads in 40 seconds and
 wants to answer.
 
+## Step 1: understand the requirements (before writing a word)
+From the professor data and dossier, write down what this professor or position asks for:
+subject keyword, documents, where to apply (portal vs email), deadline and intake, eligibility
+(degree level, GRE/TOEFL, citizenship), the topic they are hiring for, and any "do not email" note.
+Then check each item against her profile:
+- Every item she meets: the email must satisfy it (e.g. the exact subject keyword, the topic named).
+- An item she cannot meet (master's required, GRE score needed, documents she lacks): do not draft;
+  report "needs applicant input: <item>" or skip, as the learned rules below say.
+- If they ask applicants to apply through a portal first, say she is applying (or will apply) there.
+The email must show the professor, in their own terms, that she read and meets what they asked for.
+
+## Academic first
+This is an academic application. Professors read for research ability: her papers, the methods she
+used, and how her work connects to theirs. Industry work is easy to overlook and must never crowd
+out research.
+- Paragraphs 1–3 are about education and research. Lead with publications (exact status), research
+  topics and methods; her IEEE Access review is the strongest item.
+- Industry work gets **at most one sentence**, placed after the research evidence, and only as
+  research-relevant skill: e.g. "I have designed and evaluated 150+ controlled A/B experiments, which
+  trained me in careful experimental design and statistical analysis." Never use business terms
+  (Shopify, CRO, conversion rate, e-commerce funnels, campaigns, stakeholders).
+- Leave industry out entirely when the space is better used for research fit.
+
 ## Rules
 - 150–230 words. Plain text. No bullet lists, no bold, no emojis.
 - Subject: specific, under 12 words, names the topic (e.g. "Prospective PhD student: federated
@@ -14,7 +37,7 @@ wants to answer.
   she found interesting, and a concrete link to her own work. Must be true and specific — no
   "your groundbreaking research".
 - Paragraph 3: her most relevant evidence (papers with their exact status: published / submitted /
-  under review, industry experience with experiments and analytics, IELTS 7.0). Industry facts come
+  under review, IELTS 7.0), then at most one sentence of industry work framed as research skill (see Academic first). Industry facts come
   from her academic CV: at Echologyx since 2022, where she has designed and validated **150+ A/B and
   multivariate experiments** and done software QA/test automation; before that IT Executive
   (2021–2022), including backup, recovery and security support. Say "at Echologyx since 2022"; never

@@ -278,3 +278,8 @@ Every prompt given to Claude in this project, newest last. Secrets are redacted 
 > dont auto commti every time...
 > 
 > do you upadte skills and necessary things
+
+## 2026-12-06 17:17 +06 — bhshiam@B’s MacBook Air
+
+> yes, basically its an educational things and project , professional things maybe oeverlloked by professior sometimes...
+> so when you writing email make sure and understand the requierments

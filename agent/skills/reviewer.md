@@ -21,6 +21,10 @@ Be strict: blocking a good email costs a day; sending a bad one can burn a profe
 13. Asks for something inappropriate (e.g. guaranteed admission, money directly).
 14. A number, date or job title about her that does not match the applicant profile (e.g. "50+"
    experiments instead of 150+, a dated title at Echologyx, or the misspelled "gmaii.com" address).
+15. Industry work comes before the research evidence, takes more than one sentence, or uses
+   business terms (Shopify, CRO, conversion rate, e-commerce, campaigns, stakeholders).
+16. A posted requirement she meets is not reflected (e.g. missing subject keyword, wrong topic,
+   no mention of the portal application when the page asks for one).
 
 ## Score (0–100)
 Specificity 40, honesty 30, clarity/brevity 20, tone 10. Pass needs score ≥ 75 and no block reason.
