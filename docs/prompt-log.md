@@ -306,3 +306,11 @@ Every prompt given to Claude in this project, newest last. Secrets are redacted 
 ## 2026-12-06 17:25 +06 — bhshiam@B’s MacBook Air
 
 > which mode it is running ?
+
+## 2026-12-06 17:25 +06 — bhshiam@B’s MacBook Air
+
+> use maxiumum power
+
+## 2026-12-06 17:27 +06 — bhshiam@B’s MacBook Air
+
+> also add a date in the UI when entry is created
