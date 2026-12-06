@@ -330,3 +330,11 @@ Every prompt given to Claude in this project, newest last. Secrets are redacted 
 ## 2026-12-06 17:46 +06 — bhshiam@B’s MacBook Air
 
 > analysis ki already kora ase ?
+
+## 2026-12-06 17:47 +06 — bhshiam@B’s MacBook Air
+
+> tahole analysis kore prepare kore dao, ja data paisi tai niyei kaj korlam arki
+
+## 2026-12-06 17:50 +06 — bhshiam@B’s MacBook Air
+
+> sorting ta shb khane dao.. researched e 28 ocotber ta dekhay first e , 6 october ta dekhabe
