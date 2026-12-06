@@ -19,6 +19,8 @@ Be strict: blocking a good email costs a day; sending a bad one can burn a profe
 11. Says anything other than the CV is attached (only the CV is ever attached).
 12. Claims she cited the professor's work when the professor data does not list a cited reference.
 13. Asks for something inappropriate (e.g. guaranteed admission, money directly).
+14. A number, date or job title about her that does not match the applicant profile (e.g. "50+"
+   experiments instead of 150+, a dated title at Echologyx, or the misspelled "gmaii.com" address).
 
 ## Score (0–100)
 Specificity 40, honesty 30, clarity/brevity 20, tone 10. Pass needs score ≥ 75 and no block reason.

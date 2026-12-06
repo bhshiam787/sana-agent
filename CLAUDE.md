@@ -51,6 +51,7 @@ In the morning, either user opens the local dashboard and sees what was done.
 | PhD vs masters (user 2026-10-28) | **Two separate tracks, never mixed.** PhD: professor outreach; emails are **PhD only** (writer rule + reviewer block + code check on masters/MSc/MPhil/MRes). Funded masters: `stages/masters.ts` finder (scholarships + fully funded programmes; must cover full tuition AND living stipend, open to Bangladeshi citizens, CS/AI/security), saved to positions as `scholarship`/`masters` with status `needs_manual`, **never emailed**. Sessions per run: economy 2 / medium 3 / max 4 (`mastersSessions` in modes.json). |
 | Eligibility | Sana has a **BSc only**. Many European PhDs (FI, SE, NL, DE, CH, DK, NO) require a master's → profiler caps fit at 30 and researcher skips with "requires a master's degree". Direct PhD mainly US/CA (+ some AU/UK/KR/SG); Europe = funded-masters route. Found when the reviewer blocked the Aalto (Szyller) draft. |
 | Dashboard theme | Dark (forced via `data-theme="dark"` on `<html>`). |
+| Git commits (user 2026-12-06) | **Claude does not commit on its own.** Leave changes uncommitted and say what changed; commit only when the user asks. (The Stop hook `sync-push.sh` still auto-commits memory paths for machine sync.) |
 
 ## Repo layout
 ```
@@ -237,6 +238,7 @@ confirmation; targets.json topics refocused to match (BCI dropped, A/B kept as c
 - [x] Field: AI/ML + cybersecurity + data science (user) → focused as secure & trustworthy ML
 - [ ] Tamanna to confirm/edit the draft research statement in profile/profile.md
 - [x] Academic CV received 2026-12-06 (`profile/CV_Tamanna_Zubairi_Sana.pdf`); profile.md updated; agent attaches it
+  - Skills updated from it: writer (150+ experiments, "at Echologyx since 2022" with no dated title, correct gmail in signature), reviewer rule 14 (numbers/dates/titles must match profile), `codeChecks` blocks "gmaii.com", new research query "multilingual NLP spam and phishing detection".
 - [ ] Tamanna to fix in the academic CV before the live run: email typo `gmaii.com`, IEEE Access still says "Submitted", chapter has no venue/year (see profile.md "Known errors")
 - [x] Agent built: 10 agents/stages, playbooks, parallelism, deep research dossier, learner (2026-10-28)
 - [x] Dashboard shows dossier on professor page; site is dark

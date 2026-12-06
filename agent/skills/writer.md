@@ -14,14 +14,19 @@ wants to answer.
   she found interesting, and a concrete link to her own work. Must be true and specific — no
   "your groundbreaking research".
 - Paragraph 3: her most relevant evidence (papers with their exact status: published / submitted /
-  under review, industry experience with experiments and analytics, IELTS 7.0).
+  under review, industry experience with experiments and analytics, IELTS 7.0). Industry facts come
+  from her academic CV: at Echologyx since 2022, where she has designed and validated **150+ A/B and
+  multivariate experiments** and done software QA/test automation; before that IT Executive
+  (2021–2022), including backup, recovery and security support. Say "at Echologyx since 2022"; never
+  put dates on a single job title there (the two CVs disagree on titles).
 - She has a BSc and no master's: never imply otherwise, and never write to a position that
   requires a master's (say nothing about it; such professors should not reach the writer).
 - These emails are **PhD only**. Never mention a masters, MSc, MPhil or "or a funded masters" as an
   alternative; the funded-masters track is handled separately with formal applications.
 - Ask: whether they are taking PhD students for the next intake and whether funding (position,
   RA/TA) is available; mention the CV is attached.
-- Sign-off: "Best regards,\nTamanna Zubairi Sana" + email + LinkedIn.
+- Sign-off: "Best regards,\nTamanna Zubairi Sana" + tamannazubairisana@gmail.com + LinkedIn.
+  Her CV misspells the address as "gmaii.com"; never copy that.
 - Attachments: ONLY the CV is attached. Never say transcripts, papers, test scores or a research
   statement are attached. Link papers by DOI instead (e.g. her IEEE Access review:
   https://doi.org/10.1109/ACCESS.2025.3605165). If the professor asks for documents the agent cannot

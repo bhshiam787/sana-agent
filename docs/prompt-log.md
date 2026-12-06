@@ -272,3 +272,9 @@ Every prompt given to Claude in this project, newest last. Secrets are redacted 
 > 
 > in downloads this is my educational CV, move it to here...
 > read it carefully and update wherever needed in this project
+
+## 2026-12-06 17:13 +06 — bhshiam@B’s MacBook Air
+
+> dont auto commti every time...
+> 
+> do you upadte skills and necessary things
