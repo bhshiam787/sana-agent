@@ -338,3 +338,7 @@ Every prompt given to Claude in this project, newest last. Secrets are redacted 
 ## 2026-12-06 17:50 +06 — bhshiam@B’s MacBook Air
 
 > sorting ta shb khane dao.. researched e 28 ocotber ta dekhay first e , 6 october ta dekhabe
+
+## 2026-12-06 17:51 +06 — bhshiam@B’s MacBook Air
+
+> research ki choltese ? shortlisted ki choltese?
