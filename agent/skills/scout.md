@@ -14,6 +14,23 @@ Goal: find funded PhD / funded masters positions and professors who are likely r
 - Deadlines in the future (or "open until filled").
 - Topics close to Tamanna's research areas.
 
+## Eligibility (she has a BSc only, CGPA 3.81, IELTS 7.0, no GRE)
+- Read the posting's admission requirements. If a PhD needs a completed master's (typical in FI, SE,
+  NL, DE, CH, DK, NO, BE, AT), set requiresMasters = true; it is not open to her. Do not guess: if
+  the posting says "master's or equivalent" or "exceptional bachelor's considered", it is false.
+- Copy the requirements into `requirements`: degree, English test and minimum score (does IELTS 7.0
+  meet it?), GRE (required / optional / not accepted), documents, application fee or fee waiver,
+  and how to apply (portal or email the professor).
+- Prefer positions that accept a bachelor's: US and Canada direct-entry PhDs, UK PhDs (UKRI/DTP
+  studentships open to international students), Australia (RTP scholarships), KR, SG, HK.
+
+## Timing
+- US and Canadian PhD programmes recruit through **department admissions**, not single adverts:
+  deadlines for a fall start are mostly **1 December–15 January**. A CS/ECE PhD programme that
+  guarantees full funding (tuition + stipend) to admitted students counts as a funded position:
+  record the programme page, the funding guarantee and the deadline. Deadlines closest to today come
+  first.
+
 ## Learned rules
 <!-- The learner appends approved rules below. -->
 - **Respect OpenAlex rate limits** — Make OpenAlex calls one at a time. Use the polite pool (mailto parameter) and pause at least 1 second between requests. On HTTP 429, honour Retry-After or back off exponentially (2s, 4s, 8s…, max 3 retries) and then postpone that country to the next run instead of failing. Cache university lists per country and reuse them across runs rather than re-querying all countries in one burst. _(strategist, run 9)_

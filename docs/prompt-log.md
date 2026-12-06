@@ -289,3 +289,8 @@ Every prompt given to Claude in this project, newest last. Secrets are redacted 
 > CV_Tamanna_Zubairi_Sana1.pdf
 > 
 > in downloads, I have another CV..is it same with the last one ?
+
+## 2026-12-06 17:20 +06 — bhshiam@B’s MacBook Air
+
+> add anything if skills need,
+> so dry run , now lets see what are the available position

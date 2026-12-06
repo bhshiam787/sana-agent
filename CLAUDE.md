@@ -246,6 +246,7 @@ confirmation; targets.json topics refocused to match (BCI dropped, A/B kept as c
 - [x] Pipeline parallelism, Track A/B finders, wealthy universities, strategist + autonomous learner (2026-10-28)
 - [ ] Tamanna: Gmail app password into `agent/.env`; `RUN_AS` set; free OpenAlex API key
 - [~] Dry run #10 (11:24) made 10 drafts, then was stopped by hand to add the 85% usage guard; #11 replaced by #12 (1.5h) with pause-and-resume (log `agent/state/dry-run.log`). Fixes from #10: only the CV is attached; max 2 blocked drafts per professor; deep research corrects moved professors' emails / skips duplicates. Next: read drafts together, then `pnpm night` (needs Gmail).
+- [~] 2026-12-06: positions finder now checks eligibility: `PositionsOut` has `requiresMasters` + `requirements`; PhD positions needing a master's are dropped in `savePositions` (logged), requirements saved to `positions.notes`. scout.md has Eligibility + Timing sections (US/CA funded PhD programmes count as positions; deadlines 1 Dec–15 Jan). Stale run #14 (left "running" since 2026-10-28) marked stopped. Dry run of `--stages positions,labs,masters` started (log `agent/state/positions-dry.log`). Before it: 36 open PhD + 3 scholarship positions (saved before the eligibility check).
 - [ ] Optional: `pnpm linkedin:login` with the separate account, then `LINKEDIN_ENABLED=1`
 
 ## Her papers (2026-10-28)
