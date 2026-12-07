@@ -3,6 +3,8 @@ import { bump } from "./log.ts";
 import { targets } from "./skills.ts";
 
 export async function upsertUniversity(name: string, country: string, extra: { rank?: number; website?: string } = {}) {
+  // "CISPA (SprintML Lab)" and "CISPA" are one institution: drop lab/department notes in brackets.
+  name = name.replace(/\s*\([^)]*\)/g, "").trim() || name;
   const [row] = await db
     .insert(t.universities)
     .values({ name, country, ...extra })
@@ -40,6 +42,24 @@ export const cleanName = (n: string) =>
     .replace(/^((prof(essor)?|dr)\.?\s+)+/i, "")
     .trim();
 
+/** Name key that ignores accents, punctuation, case and titles: "Cristina Gârbacea" = "cristina garbacea". */
+export const nameKey = (name: string) =>
+  name
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z ]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+/** The same person in the same country is one professor, whatever the university name variant. */
+export async function findSameProfessor(fullName: string, country: string | null | undefined) {
+  if (!country) return null;
+  const key = nameKey(fullName);
+  const rows = await db.select({ id: t.professors.id, fullName: t.professors.fullName }).from(t.professors).where(eq(t.professors.country, country));
+  return rows.find((r) => nameKey(r.fullName) === key)?.id ?? null;
+}
+
 export async function addProfessor(p: NewProfessor): Promise<number | null> {
   p = { ...p, fullName: cleanName(p.fullName) };
   if (!countryAllowed(p.country) && !(p.universityId && (await isWealthy(p.universityId)))) return null;
@@ -50,6 +70,7 @@ export async function addProfessor(p: NewProfessor): Promise<number | null> {
     const [dup] = await db.select({ id: t.professors.id }).from(t.professors).where(eq(t.professors.email, email)).limit(1);
     if (dup) return null;
   }
+  if (await findSameProfessor(p.fullName, p.country)) return null;
   if (p.universityId) {
     const [dup] = await db
       .select({ id: t.professors.id })

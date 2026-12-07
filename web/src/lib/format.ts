@@ -9,6 +9,11 @@ export function fmtDate(d: Date | string | null | undefined, withTime = false) {
   });
 }
 
+export function fmtTime(d: Date | string | null | undefined) {
+  if (!d) return "";
+  return new Date(d).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+}
+
 export function timeAgo(d: Date | string | null | undefined) {
   if (!d) return "—";
   const ms = Date.now() - new Date(d).getTime();

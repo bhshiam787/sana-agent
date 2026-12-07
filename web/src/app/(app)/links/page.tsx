@@ -1,11 +1,11 @@
-import { asc } from "drizzle-orm";
+import { asc, desc } from "drizzle-orm";
 import { db, t } from "@/db";
 import { addLink, deleteLink } from "@/lib/actions";
 import { Empty, PageHeader } from "@/components/ui";
 import { SubmitButton } from "@/components/submit-button";
 
 export default async function Links() {
-  const rows = await db.select().from(t.links).orderBy(asc(t.links.category), asc(t.links.title));
+  const rows = await db.select().from(t.links).orderBy(asc(t.links.category), desc(t.links.createdAt));
   const groups = Object.groupBy(rows, (r) => r.category);
 
   return (

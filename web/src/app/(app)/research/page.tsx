@@ -2,7 +2,7 @@ import Link from "next/link";
 import { and, desc, eq, inArray, isNotNull, isNull, sql, type SQL } from "drizzle-orm";
 import { db, t } from "@/db";
 import { Chip, Empty, PageHeader } from "@/components/ui";
-import { score } from "@/lib/format";
+import { fmtDate, fmtTime, score } from "@/lib/format";
 
 const CONTACTED = ["shortlisted", "emailed", "followed_up", "replied", "positive", "interview", "offer", "rejected"] as const;
 
@@ -73,7 +73,7 @@ export default async function Research(props: PageProps<"/research">) {
       .from(t.professors)
       .leftJoin(t.universities, eq(t.universities.id, t.professors.universityId))
       .where(TABS[tab].where)
-      .orderBy(sql`${t.professors.priorityScore} desc nulls last`, desc(t.professors.updatedAt))
+      .orderBy(desc(t.professors.updatedAt), desc(t.professors.id))
       .limit(500),
   ]);
   const n = Object.fromEntries(counts) as Record<Tab, number>;
@@ -106,6 +106,7 @@ export default async function Research(props: PageProps<"/research">) {
                 <th className="th text-right">Priority</th>
                 <th className="th">{tab === "shortlisted" ? "Why Sana fits" : tab === "all" ? "Why Sana fits / reason" : "Reason"}</th>
                 {(tab === "shortlisted" || tab === "all") && <th className="th">Status</th>}
+                <th className="th">Analysed</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
@@ -128,6 +129,10 @@ export default async function Research(props: PageProps<"/research">) {
                   {(tab === "shortlisted" || tab === "all") && (
                     <td className="td"><Chip status={p.status} /></td>
                   )}
+                  <td className="td whitespace-nowrap text-xs text-ink-2">
+                    {fmtDate(p.updatedAt)}
+                    <div className="text-muted">{fmtTime(p.updatedAt)}</div>
+                  </td>
                 </tr>
               ))}
             </tbody>

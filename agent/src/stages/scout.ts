@@ -3,7 +3,8 @@ import { cfg } from "../config.ts";
 import { db, t, eq, inArray } from "../db.ts";
 import { ask, UsageLimitError } from "../llm.ts";
 import { bump, log } from "../log.ts";
-import { addProfessor, countryAllowed, upsertUniversity } from "../professors.ts";
+import { addProfessor, cleanName, countryAllowed, findSameProfessor, upsertUniversity } from "../professors.ts";
+import { existingPositions, mergeInto, positionCountryOk, samePosition } from "../positions.ts";
 import { applicantProfile, skill, targets } from "../skills.ts";
 
 const OA = "https://api.openalex.org";
@@ -105,6 +106,10 @@ export const PositionsOut = z.object({
       deadline: z.string().nullable().describe("YYYY-MM-DD or null if open until filled"),
       url: z.string(),
       source: z.string(),
+      requiresMasters: z.boolean().describe("true if a completed master's degree is required to apply"),
+      requirements: z
+        .string()
+        .describe("What applicants need, copied from the posting: degree, English test, GRE, documents, fee, how to apply"),
     }),
   ),
   notes: z.string().describe("Problems met while searching, if any"),
@@ -123,7 +128,7 @@ export async function scoutPositions() {
         const out = await ask({
           tier: "bulk",
           system: `You find open, funded graduate positions for one applicant.\n\n${skill("scout")}`,
-          prompt: `Applicant profile:\n${profile}\n\nTopic(s): ${topic}\nAllowed countries (ISO): ${tg.allowCountries.join(", ")}.\nToday is ${today()}.\n\nFind up to 10 currently open, funded PhD (or fully funded masters) positions on this topic in the allowed countries. Check job boards (EURAXESS, university portals, Varbi, AcademicTransfer, Jobbnorge, FindAPhD, jobs.ac.uk, AcademicPositions) and professors' own posts. Verify each by opening the posting. Only working URLs with a future deadline (or open until filled).`,
+          prompt: `Applicant profile:\n${profile}\n\nTopic(s): ${topic}\nAllowed countries (ISO): ${tg.allowCountries.join(", ")}.\nToday is ${today()}.\n\nFind up to 10 currently open, funded PhD (or fully funded masters) positions on this topic in the allowed countries. Check job boards (EURAXESS, university portals, Varbi, AcademicTransfer, Jobbnorge, FindAPhD, jobs.ac.uk, AcademicPositions) and professors' own posts. Verify each by opening the posting. Only working URLs with a future deadline (or open until filled). The applicant has a BSc only: for each position record whether a master's is required and copy its requirements.`,
           schema: PositionsOut,
           tools: ["WebSearch", "WebFetch"],
           maxTurns: 35,
@@ -138,10 +143,26 @@ export async function scoutPositions() {
 }
 
 export async function savePositions(list: z.infer<typeof PositionsOut>["positions"], via: string) {
-  let added = 0;
+  let added = 0,
+    needMasters = 0,
+    dupes = 0;
+  const known = await existingPositions();
   for (const p of list) {
-    if (!/^https?:\/\//.test(p.url) || (p.country && !countryAllowed(p.country))) continue;
-    const universityId = p.university && p.country ? await upsertUniversity(p.university, p.country) : null;
+    if (!/^https?:\/\//.test(p.url) || (p.country && !positionCountryOk(p.country))) continue;
+    // She has a BSc only: a PhD that requires a completed master's is not open to her.
+    if (p.kind !== "masters" && p.requiresMasters) {
+      needMasters++;
+      continue;
+    }
+    const universityId = p.university && p.country && p.country !== "EU" ? await upsertUniversity(p.university, p.country) : null;
+    const deadline = p.deadline && /^\d{4}-\d{2}-\d{2}$/.test(p.deadline) ? p.deadline : null;
+    const notes = p.requirements ? `Requirements: ${p.requirements}` : null;
+    const dup = known.find((k) => samePosition(k, { title: p.title, kind: p.kind, universityId, country: p.country }));
+    if (dup?.id) {
+      await mergeInto(dup.id, { country: p.country, deadline, notes });
+      dupes++;
+      continue;
+    }
     let professorId: number | null = null;
     if (p.professorName) {
       const email = p.professorEmail?.toLowerCase() || null;
@@ -156,6 +177,8 @@ export async function savePositions(list: z.infer<typeof PositionsOut>["position
           source: p.source || via,
           sourceUrl: p.url,
         })) ?? (email ? ((await db.select({ id: t.professors.id }).from(t.professors).where(eq(t.professors.email, email)))[0]?.id ?? null) : null);
+      // Already known under another university spelling: link the position to that professor.
+      professorId ??= await findSameProfessor(cleanName(p.professorName), p.country);
       if (professorId) await db.update(t.professors).set({ recruiting: true }).where(eq(t.professors.id, professorId));
     }
     const inserted = await db
@@ -167,16 +190,20 @@ export async function savePositions(list: z.infer<typeof PositionsOut>["position
         professorId,
         country: p.country,
         funding: p.funding,
-        deadline: p.deadline && /^\d{4}-\d{2}-\d{2}$/.test(p.deadline) ? p.deadline : null,
+        deadline,
         url: p.url,
         source: p.source || via,
+        notes,
       })
       .onConflictDoNothing()
       .returning({ id: t.positions.id });
-    if (inserted.length) added++;
+    if (inserted.length) {
+      added++;
+      known.push({ id: inserted[0].id, title: p.title, kind: p.kind, universityId, country: p.country });
+    }
   }
   bump("positions_found", added);
-  await log("scout", `${via}: ${list.length} positions returned, ${added} new`);
+  await log("scout", `${via}: ${list.length} positions returned, ${added} new${needMasters ? `, ${needMasters} skipped (need a master's)` : ""}${dupes ? `, ${dupes} duplicates merged` : ""}`);
 }
 
 const LabsOut = z.object({

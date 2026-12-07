@@ -3,15 +3,15 @@ import Link from "next/link";
 import { and, asc, desc, eq, gte, ilike, inArray, lte, or, sql, type SQL } from "drizzle-orm";
 import { db, t } from "@/db";
 import { Chip, Empty, PageHeader, withParams } from "@/components/ui";
-import { fmtDate, label, score } from "@/lib/format";
+import { fmtDate, fmtTime, label, score } from "@/lib/format";
 import { SubmitButton } from "@/components/submit-button";
 
 const PAGE = 50;
 const SORTS = {
+  newest: desc(t.professors.createdAt),
   priority: desc(t.professors.priorityScore),
   fit: desc(t.professors.fitScore),
   funding: desc(t.professors.fundingScore),
-  newest: desc(t.professors.createdAt),
   contacted: desc(t.professors.lastContactedAt),
   name: asc(t.professors.fullName),
 } as const;
@@ -28,7 +28,7 @@ export default async function Professors(props: PageProps<"/professors">) {
     minFit: p("minFit"),
     from: p("from"),
     to: p("to"),
-    sort: p("sort") ?? "priority",
+    sort: p("sort") ?? "newest",
     page: p("page"),
   };
   const page = Math.max(1, Number(f.page ?? 1));
@@ -67,7 +67,7 @@ export default async function Professors(props: PageProps<"/professors">) {
       .from(t.professors)
       .leftJoin(t.universities, eq(t.universities.id, t.professors.universityId))
       .where(cond)
-      .orderBy(sql`${SORTS[f.sort as keyof typeof SORTS] ?? SORTS.priority} nulls last`, asc(t.professors.id))
+      .orderBy(sql`${SORTS[f.sort as keyof typeof SORTS] ?? SORTS.newest} nulls last`, asc(t.professors.id))
       .limit(PAGE)
       .offset((page - 1) * PAGE),
     db
@@ -150,6 +150,7 @@ export default async function Professors(props: PageProps<"/professors">) {
                 <th className="th text-right">Funding</th>
                 <th className="th">Status</th>
                 <th className="th">Contacted</th>
+                <th className="th">Added</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
@@ -176,6 +177,10 @@ export default async function Professors(props: PageProps<"/professors">) {
                     <Chip status={p.status} />
                   </td>
                   <td className="td text-xs text-ink-2">{fmtDate(p.lastContactedAt)}</td>
+                  <td className="td whitespace-nowrap text-xs text-ink-2">
+                    {fmtDate(p.createdAt)}
+                    <div className="text-muted">{fmtTime(p.createdAt)}</div>
+                  </td>
                 </tr>
               ))}
             </tbody>

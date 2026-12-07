@@ -1,10 +1,10 @@
 import Form from "next/form";
 import Link from "next/link";
-import { and, asc, eq, sql, type SQL } from "drizzle-orm";
+import { and, asc, desc, eq, sql, type SQL } from "drizzle-orm";
 import { db, t } from "@/db";
 import { setPositionStatus } from "@/lib/actions";
 import { Empty, ExtLink, PageHeader } from "@/components/ui";
-import { daysFromNow, fmtDate, isoDay, label } from "@/lib/format";
+import { daysFromNow, fmtDate, fmtTime, isoDay, label } from "@/lib/format";
 import { SubmitButton } from "@/components/submit-button";
 
 export default async function Positions(props: PageProps<"/positions">) {
@@ -12,6 +12,7 @@ export default async function Positions(props: PageProps<"/positions">) {
   const status = typeof sp.status === "string" ? sp.status : "";
   const kind = typeof sp.kind === "string" ? sp.kind : "";
   const open = sp.open !== "all";
+  const newest = sp.sort !== "deadline";
 
   const where: SQL[] = [];
   if (status) where.push(eq(t.positions.status, status as (typeof t.positionStatus.enumValues)[number]));
@@ -24,7 +25,7 @@ export default async function Positions(props: PageProps<"/positions">) {
     .leftJoin(t.professors, eq(t.professors.id, t.positions.professorId))
     .leftJoin(t.universities, eq(t.universities.id, t.positions.universityId))
     .where(where.length ? and(...where) : undefined)
-    .orderBy(sql`${t.positions.deadline} asc nulls last`, asc(t.positions.id))
+    .orderBy(...(newest ? [desc(t.positions.createdAt)] : [sql`${t.positions.deadline} asc nulls last`, asc(t.positions.id)]))
     .limit(300);
 
   const soon = isoDay(daysFromNow(14));
@@ -49,6 +50,10 @@ export default async function Positions(props: PageProps<"/positions">) {
           <option value="">Open deadlines only</option>
           <option value="all">Include past deadlines</option>
         </select>
+        <select name="sort" defaultValue={newest ? "" : "deadline"} className="input">
+          <option value="">Newest added first</option>
+          <option value="deadline">Deadline first</option>
+        </select>
         <SubmitButton className="btn" pendingText="Filtering…">Filter</SubmitButton>
         <Link href="/positions" className="btn-ghost">Reset</Link>
       </Form>
@@ -65,6 +70,7 @@ export default async function Positions(props: PageProps<"/positions">) {
                 <th className="th">Funding</th>
                 <th className="th">Deadline</th>
                 <th className="th">Source</th>
+                <th className="th">Added</th>
                 <th className="th">Status</th>
               </tr>
             </thead>
@@ -84,12 +90,24 @@ export default async function Positions(props: PageProps<"/positions">) {
                     <div>{uni ?? "—"}</div>
                     <div className="text-xs text-muted">{pos.country}</div>
                   </td>
-                  <td className="td max-w-xs text-xs text-ink-2">{pos.funding}</td>
+                  <td className="td max-w-xs text-xs text-ink-2">
+                    {pos.funding}
+                    {pos.notes && (
+                      <details className="mt-1">
+                        <summary className="text-muted">Requirements</summary>
+                        <div className="mt-1 whitespace-pre-line">{pos.notes.replace(/^Requirements:\s*/, "")}</div>
+                      </details>
+                    )}
+                  </td>
                   <td className={`td whitespace-nowrap ${pos.deadline && pos.deadline <= soon ? "font-medium text-critical" : ""}`}>
                     {fmtDate(pos.deadline)}
                     {pos.deadline && pos.deadline <= soon && <div className="text-xs">⚠ within 14 days</div>}
                   </td>
                   <td className="td text-xs">{pos.source}</td>
+                  <td className="td whitespace-nowrap text-xs text-ink-2">
+                    {fmtDate(pos.createdAt)}
+                    <div className="text-muted">{fmtTime(pos.createdAt)}</div>
+                  </td>
                   <td className="td">
                     <form action={setPositionStatus.bind(null, pos.id)} className="flex gap-1">
                       <select name="status" defaultValue={pos.status} className="input py-1 text-xs">

@@ -55,6 +55,11 @@ export function codeChecks(d: z.infer<typeof Draft>, p: Prof): string[] {
   // Only the CV is ever attached.
   if (/attach[a-z]*[^.]{0,80}(transcript|paper|statement|score|certificate|letter)/i.test(d.body))
     issues.push("Only the CV is attached; link papers by DOI and offer other documents on request.");
+  // Her academic CV misspells the address; the signature must use the real one.
+  if (/gmaii\.com/i.test(d.body)) issues.push('Email address is tamannazubairisana@gmail.com (not "gmaii.com").');
+  // Academic email: no business jargon from her e-commerce job.
+  if (/\b(Shopify|CRO|conversion rate|e-?commerce)\b/i.test(d.body))
+    issues.push("Academic email: describe industry work only as research skill (experiments, statistics), no business terms.");
   return issues;
 }
 
